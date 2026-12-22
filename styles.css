@@ -978,3 +978,77 @@ aside > .panel + .panel { margin-top: 1rem; }
 @media (min-width: 1000px) {
   .footer-grid { grid-template-columns: 1.3fr 1fr 1fr 1.2fr 1.3fr; }
 }
+
+/* ==========================================================================
+   BLOG
+   ========================================================================== */
+
+/* Fecha y tiempo de lectura, bajo el título del artículo */
+.post-meta {
+  margin: 1.25rem 0 0;
+  font-size: .88rem;
+  color: #9FC6EC;
+  letter-spacing: .02em;
+}
+
+/* Fecha en las tarjetas del índice */
+.card__date {
+  display: block;
+  font-family: var(--sans);
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: .55rem;
+}
+
+/* Listas numeradas de los artículos */
+.prose ol { padding-left: 1.3rem; margin: 0 0 1.1em; }
+.prose ol li { margin-bottom: .5em; }
+
+/* Tablas comparativas */
+.tabla-envoltorio { overflow-x: auto; margin: 1.5rem 0; }
+.prose table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 460px;
+  font-size: .95rem;
+}
+.prose th, .prose td {
+  text-align: left;
+  vertical-align: top;
+  padding: .7rem .85rem;
+  border-bottom: 1px solid var(--line);
+}
+.prose thead th {
+  font-family: var(--sans);
+  font-size: .78rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--brand-deep);
+  border-bottom: 2px solid var(--brand);
+}
+.prose tbody th {
+  font-family: var(--sans);
+  font-weight: 700;
+  color: var(--brand-deep);
+  white-space: nowrap;
+}
+.prose tbody tr:last-child th,
+.prose tbody tr:last-child td { border-bottom: 0; }
+
+/* Aviso sobre los importes */
+.aviso {
+  background: var(--wash);
+  border-left: 3px solid var(--seal);
+  border-radius: var(--radius);
+  padding: 1rem 1.15rem;
+  font-size: .94rem;
+  color: var(--muted);
+  margin: 1.75rem 0;
+}
+.aviso strong { color: var(--brand-deep); }
+
+/* Sin esto, una tabla ancha estira la columna del grid y desborda en móvil */
+.split > * { min-width: 0; }
