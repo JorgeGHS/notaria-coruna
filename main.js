@@ -125,6 +125,43 @@
   var inFecha = document.getElementById('cita-fecha');
   var selHora = document.getElementById('cita-hora');
 
+  /* ---------------------------------------------------------------------
+     DÍAS EN QUE LA NOTARÍA NO ABRE
+     Formato AAAA-MM-DD. El texto es el que ve el cliente en el desplegable.
+     Los sábados y domingos ya se descartan solos: aquí van sólo los festivos
+     y los cierres propios.
+     OJO: hay que añadir los festivos de cada año nuevo. Los de 2027 son los
+     14 de A Coruña capital (9 nacionales + 3 de Galicia + 2 locales), según
+     el Decreto 68/2026 de la Xunta y las fiestas locales publicadas en el DOG.
+     --------------------------------------------------------------------- */
+  var DIAS_CERRADOS = {
+    /* --- 2026 --- */
+    '2026-12-25': 'Navidad',
+
+    /* --- 2027 --- */
+    '2027-01-01': 'Año Nuevo',
+    '2027-01-06': 'Reyes',
+    '2027-02-09': 'Martes de Entroido (festivo local)',
+    '2027-03-19': 'San José',
+    '2027-03-25': 'Jueves Santo',
+    '2027-03-26': 'Viernes Santo',
+    '2027-05-01': 'Fiesta del Trabajo',
+    '2027-05-17': 'Día das Letras Galegas',
+    '2027-06-24': 'San Juan (festivo local)',
+    '2027-08-15': 'Asunción',
+    '2027-10-12': 'Fiesta Nacional',
+    '2027-11-01': 'Todos los Santos',
+    '2027-12-06': 'Día de la Constitución',
+    '2027-12-08': 'Inmaculada Concepción',
+    '2027-12-25': 'Navidad'
+
+    /* --- Vacaciones y cierres propios de la notaría ---
+       Añádelos aquí con el mismo formato, poniendo una coma al final de la
+       línea anterior. Por ejemplo:
+       , '2027-08-16': 'Vacaciones'
+       , '2027-08-17': 'Vacaciones'                                        */
+  };
+
   function esVerano(mes) { return mes >= 6 && mes <= 9; }   /* junio a septiembre */
 
   /* Devuelve los tramos [desde, hasta] en minutos para un día concreto */
@@ -146,6 +183,14 @@
 
     var tr = v.split('-');
     var fecha = new Date(+tr[0], +tr[1] - 1, +tr[2]);
+
+    var cerrado = DIAS_CERRADOS[v];
+    if (cerrado) {
+      selHora.appendChild(new Option('Cerrado: ' + cerrado, ''));
+      inFecha.setCustomValidity('Ese día la notaría está cerrada (' + cerrado + '). Elija otro.');
+      return;
+    }
+
     var lista = tramos(fecha);
 
     if (!lista.length) {
