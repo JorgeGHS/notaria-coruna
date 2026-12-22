@@ -81,6 +81,12 @@
   document.querySelectorAll('[data-open-modal]').forEach(function (btn) {
     btn.addEventListener('click', function (e) {
       e.preventDefault();
+      /* En cita.html no hay modal: el formulario es la propia página */
+      if (!document.getElementById('modal-cita')) {
+        var tr = btn.getAttribute('data-tramite');
+        window.location.href = 'cita.html' + (tr ? '?t=' + encodeURIComponent(tr) : '') + '#formulario';
+        return;
+      }
       openModal(document.getElementById('modal-cita'));
       /* Si el botón pertenece a un servicio, preselecciona ese trámite */
       var t = btn.getAttribute('data-tramite');
@@ -109,6 +115,85 @@
 
   /* Permite abrir el formulario desde cualquier enlace: index.html#cita */
   if (window.location.hash === '#cita') openModal(document.getElementById('modal-cita'));
+
+  /* =====================================================================
+     DÍA Y HORA DE LA CITA
+     El usuario elige día y la lista de horas se rellena con los huecos
+     reales del horario de la notaría. Lo que pide queda SOLICITADO:
+     la notaría lo confirma después. Ver el aviso bajo el formulario.
+     ===================================================================== */
+  var inFecha = document.getElementById('cita-fecha');
+  var selHora = document.getElementById('cita-hora');
+
+  function esVerano(mes) { return mes >= 6 && mes <= 9; }   /* junio a septiembre */
+
+  /* Devuelve los tramos [desde, hasta] en minutos para un día concreto */
+  function tramos(fecha) {
+    var dia = fecha.getDay();                 /* 0 domingo … 6 sábado */
+    if (dia === 0 || dia === 6) return [];
+    if (esVerano(fecha.getMonth() + 1)) return [[480, 900]];              /* 8:00–15:00 */
+    if (dia === 5) return [[480, 900]];                                   /* viernes */
+    return [[480, 840], [960, 1080]];                                     /* 8:00–14:00 y 16:00–18:00 */
+  }
+
+  function dosCifras(n) { return (n < 10 ? '0' : '') + n; }
+
+  function pintaHoras() {
+    if (!inFecha || !selHora) return;
+    var v = inFecha.value;
+    selHora.innerHTML = '';
+    if (!v) { selHora.appendChild(new Option('Elige antes el día…', '')); return; }
+
+    var tr = v.split('-');
+    var fecha = new Date(+tr[0], +tr[1] - 1, +tr[2]);
+    var lista = tramos(fecha);
+
+    if (!lista.length) {
+      selHora.appendChild(new Option('Ese día la notaría está cerrada', ''));
+      inFecha.setCustomValidity('La notaría abre de lunes a viernes. Elija otro día.');
+      return;
+    }
+    inFecha.setCustomValidity('');
+
+    /* Si la cita es para hoy, no ofrecemos horas ya pasadas */
+    var ahora = new Date();
+    var esHoy = fecha.toDateString() === ahora.toDateString();
+    var minimo = esHoy ? ahora.getHours() * 60 + ahora.getMinutes() + 60 : -1;
+
+    selHora.appendChild(new Option('Selecciona una hora…', ''));
+    var hay = false;
+    for (var i = 0; i < lista.length; i++) {
+      for (var m = lista[i][0]; m <= lista[i][1] - 30; m += 30) {
+        if (m < minimo) continue;
+        var txt = dosCifras(Math.floor(m / 60)) + ':' + dosCifras(m % 60);
+        selHora.appendChild(new Option(txt, txt));
+        hay = true;
+      }
+    }
+    if (!hay) {
+      selHora.innerHTML = '';
+      selHora.appendChild(new Option('Hoy ya no quedan huecos: elige otro día', ''));
+    }
+  }
+
+  if (inFecha) {
+    var hoy = new Date();
+    inFecha.min = hoy.getFullYear() + '-' + dosCifras(hoy.getMonth() + 1) + '-' + dosCifras(hoy.getDate());
+    var tope = new Date(hoy.getTime() + 120 * 864e5);
+    inFecha.max = tope.getFullYear() + '-' + dosCifras(tope.getMonth() + 1) + '-' + dosCifras(tope.getDate());
+    inFecha.addEventListener('change', pintaHoras);
+    pintaHoras();
+  }
+
+  /* cita.html?t=Poder preselecciona el trámite al llegar desde otra página */
+  var qt = (window.location.search.match(/[?&]t=([^&]+)/) || [])[1];
+  if (qt && selTramite) {
+    qt = decodeURIComponent(qt.replace(/\+/g, ' ')).toLowerCase();
+    for (var k = 0; k < selTramite.options.length; k++) {
+      if (selTramite.options[k].text.toLowerCase() === qt) { selTramite.selectedIndex = k; break; }
+    }
+    selTramite.dispatchEvent(new Event('change'));
+  }
 
   /* -------------------------------------------------------- Formularios */
   /* =====================================================================

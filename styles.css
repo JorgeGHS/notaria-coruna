@@ -1052,3 +1052,75 @@ aside > .panel + .panel { margin-top: 1rem; }
 
 /* Sin esto, una tabla ancha estira la columna del grid y desborda en móvil */
 .split > * { min-width: 0; }
+
+/* ==========================================================================
+   WHATSAPP — texto "te responde el notario" y latido para llamar la atención
+   ========================================================================== */
+.wa-fab {
+  align-items: center;
+  gap: .7rem;
+  padding: .7rem 1.15rem .7rem .85rem;
+  text-align: left;
+  line-height: 1.25;
+}
+.wa-fab__icono {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+}
+/* El anillo que late. Es el "parpadeo", pero sin molestar al leer. */
+.wa-fab__icono::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border: 2px solid rgba(255, 255, 255, .85);
+  border-radius: 50%;
+  animation: wa-latido 2.4s cubic-bezier(.2, .7, .3, 1) infinite;
+  pointer-events: none;
+}
+@keyframes wa-latido {
+  0%   { transform: scale(.72); opacity: .95; }
+  65%  { transform: scale(1.45); opacity: 0; }
+  100% { transform: scale(1.45); opacity: 0; }
+}
+.wa-fab { animation: wa-respira 2.4s ease-in-out infinite; }
+@keyframes wa-respira {
+  0%, 100% { box-shadow: 0 6px 20px rgba(0, 43, 78, .28); }
+  50%      { box-shadow: 0 6px 20px rgba(0, 43, 78, .28), 0 0 0 7px rgba(31, 158, 82, .22); }
+}
+.wa-fab:hover { animation-play-state: paused; }
+
+.wa-fab__txt { display: flex; flex-direction: column; }
+.wa-fab__txt strong { font-size: .97rem; font-weight: 700; }
+.wa-fab__txt small { font-size: .76rem; font-weight: 600; opacity: .92; letter-spacing: .01em; }
+
+@media (max-width: 620px) {
+  .wa-fab { padding: .62rem .9rem .62rem .72rem; }
+  .wa-fab span { display: inline-flex; }     /* anula la regla antigua de ocultar el texto */
+  .wa-fab__txt { display: block; }
+  .wa-fab__txt strong { display: none; }
+  .wa-fab__txt small { font-size: .74rem; }
+}
+@media (max-width: 340px) {
+  .wa-fab__txt { display: none; }
+  .wa-fab { padding: .85rem; }
+}
+/* Quien tenga desactivadas las animaciones del sistema no ve ningún latido */
+@media (prefers-reduced-motion: reduce) {
+  .wa-fab, .wa-fab__icono::after { animation: none; }
+  .wa-fab__icono::after { opacity: .5; transform: scale(1.15); }
+}
+
+/* Aviso de que el día y la hora están pendientes de confirmar */
+.nota-cita {
+  margin: 1.15rem 0 0;
+  padding: .85rem 1rem;
+  background: var(--wash);
+  border-left: 3px solid var(--seal);
+  border-radius: var(--radius);
+  font-size: .9rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.nota-cita strong { color: var(--brand-deep); }
+.modal .nota-cita { font-size: .86rem; }

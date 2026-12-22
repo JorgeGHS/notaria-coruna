@@ -52,6 +52,17 @@
     "addressCountry": "ES"
   },
   "hasMap": "https://www.google.com/maps/search/?api=1&query=Avenida+Linares+Rivas+27+15005+A+Coru%C3%B1a",
+  "potentialAction": {
+    "@type": "ReserveAction",
+    "name": "Pedir cita en la notaría",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "https://www.notarialinaresrivas.com/cita.html",
+      "inLanguage": "es-ES",
+      "actionPlatform": ["https://schema.org/DesktopWebPlatform", "https://schema.org/MobileWebPlatform"]
+    },
+    "result": {"@type": "Reservation", "name": "Cita con el notario"}
+  },
   "areaServed": {
     "@type": "City",
     "name": "A Coruña"
@@ -222,6 +233,7 @@
             <li><a href="donde-estamos.html">Dónde estamos</a></li>
             <li><a href="blog.html">Blog</a></li>
             <li><a href="contacto.html">Contacto</a></li>
+            <li><a href="cita.html">Pedir cita</a></li>
           </ul>
         </div>
 
@@ -317,6 +329,16 @@
             <label for="cita-email">Email</label>
             <input id="cita-email" name="Email" type="email" autocomplete="email" required>
           </div>
+          <div class="field">
+            <label for="cita-fecha">Día que prefieres</label>
+            <input id="cita-fecha" name="Día solicitado" type="date" required>
+          </div>
+          <div class="field">
+            <label for="cita-hora">Hora que prefieres</label>
+            <select id="cita-hora" name="Hora solicitada" required>
+              <option value="">Elige antes el día…</option>
+            </select>
+          </div>
           <div class="field field--full" id="campo-banco" hidden>
             <label for="cita-banco">Banco <span class="hint">(opcional)</span></label>
             <input id="cita-banco" name="Banco" type="text">
@@ -326,6 +348,7 @@
             <textarea id="cita-mensaje" name="Comentario" rows="3" style="min-height:80px"></textarea>
           </div>
         </div>
+        <p class="nota-cita"><strong>El día y la hora quedan solicitados, no confirmados.</strong> Revisamos la agenda y te confirmamos el hueco por teléfono o por WhatsApp, normalmente el mismo día. Si esa hora no fuese posible, te proponemos la más cercana.</p>
 
         <div class="honey" aria-hidden="true">
           <label for="cita-web">No rellenar</label>
@@ -346,9 +369,9 @@
   </div>
 
   <!-- WhatsApp Business de la notaría: abre el chat con el 881 15 27 30 -->
-  <a class="wa-fab" href="https://wa.me/34881152730?text=Hola%2C%20quer%C3%ADa%20hacer%20una%20consulta%20a%20la%20notar%C3%ADa." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp al 881 15 27 30">
-    <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-1.7-.9-2.9-1.6-4-3.6-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.6 1.9.8 2.7.9 3.6.8.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/><path d="M12 2A10 10 0 0 0 3.5 17.3L2 22l4.8-1.5A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-2.9.9.9-2.8-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
-    <span>WhatsApp</span>
+  <a class="wa-fab" href="https://wa.me/34881152730?text=Hola%2C%20quer%C3%ADa%20hacer%20una%20consulta%20a%20la%20notar%C3%ADa." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp al 881 15 27 30. Los mensajes los contesta el propio notario.">
+    <span class="wa-fab__icono"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-1.7-.9-2.9-1.6-4-3.6-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.6 1.9.8 2.7.9 3.6.8.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/><path d="M12 2A10 10 0 0 0 3.5 17.3L2 22l4.8-1.5A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-2.9.9.9-2.8-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg></span>
+    <span class="wa-fab__txt"><strong>WhatsApp</strong><small>Te responde el notario · 24/7</small></span>
   </a>
 
   <script src="main.js"></script>
